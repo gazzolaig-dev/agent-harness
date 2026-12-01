@@ -1,0 +1,20 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python3 ~/agent-harness/canary/canary_statusline.py"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "python3 ~/agent-harness/canary/canary_hook.py", "timeout": 10 } ] }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [ { "type": "command", "command": "python3 ~/agent-harness/hooks/egress-guard.py", "timeout": 10 } ]
+      }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "bash ~/agent-harness/hooks/gates-stop.sh", "timeout": 10 } ] }
+    ]
+  }
+}
