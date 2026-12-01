@@ -28,11 +28,11 @@ shots="$outdir/shots/round-$round"
 n=$(find "$shots" -name '*.png' | wc -l); [ "$n" -gt 0 ] || { echo "no .png in $shots" >&2; exit 3; }
 run="${XDG_CACHE_HOME:-$HOME/.cache}/design-critic/run"; mkdir -p "$run"
 for v in $(compgen -e | grep '^CLAUDE'); do unset "$v"; done
-extra=(); IFS=: read -ra dirs <<< "${CRITIC_EXTRA_DIRS:-}"; for d in "${dirs[@]}"; do [ -d "$d" ] && extra+=(--add-dir "$d"); done
+extra=(); IFS=: read -ra dirs <<< "${CRITIC_EXTRA_DIRS:-}"; for d in ${dirs[@]+"${dirs[@]}"}; do [ -d "$d" ] && extra+=(--add-dir "$d"); done
 prev=$((round-1)); prompt="$(sed -e "s|{{REPO}}|$repo|g" -e "s|{{ROUND_PREV}}|$prev|g" -e "s|{{ROUND}}|$round|g" -e "s|{{FOCUS}}|$focus|g" "$tpl")"
 echo "design-critic: $repo round $round ($n shots) → $out" >&2
 ( cd "$run" && claude -p --model "${CRITIC_MODEL:-fable}" --setting-sources "" --no-session-persistence \
-    --tools "Read,Glob,Grep" --add-dir "$repo" "${extra[@]}" -- "$prompt" < /dev/null ) > "$out" 2> "$outdir/round-$round.stderr"
+    --tools "Read,Glob,Grep" --add-dir "$repo" ${extra[@]+"${extra[@]}"} -- "$prompt" < /dev/null ) > "$out" 2> "$outdir/round-$round.stderr"
 rc=$?
 if [ $rc -ne 0 ] || ! grep -q '^VERDICT:' "$out"; then
   echo "design-critic: FAILED rc=$rc (no VERDICT line); see $outdir/round-$round.stderr" >&2; exit 4
