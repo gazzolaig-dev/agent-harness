@@ -43,7 +43,7 @@ When the objective is visual/design (UI look, layout, styling, branding, "make i
 - Split GATES.md at plan time: **mechanical gates** (build passes, lint, server starts, no console errors) keep runnable check commands and Claude verifies them as usual; **visual gates** are written `- [ ] Human approves: <screen/aspect>` and only the user's explicit word ticks them.
 - Phase 2 for a design round: Claude checks the mechanical gates, then **stops and hands the result to the user** — exact command/URL to see it, or a screenshot. No CORRECTIONS.md about aesthetics is ever written from Claude's or Codex's own judgment.
 - The user's feedback becomes CORRECTIONS.md (near-verbatim — their words beat paraphrase) and drives the next Codex round.
-- Time waiting on the user is free: the round counter counts Codex passes only, and the stall/regression triggers are suspended while a round sits waiting for her review.
+- Time waiting on the user is free: the round counter counts Codex passes only, and the stall/regression triggers are suspended while a round sits waiting for their review.
 
 ## Phase 3 — Correct (Codex rounds 2..5)
 

@@ -4,7 +4,7 @@
 Two lines, zero tokens, refreshed by Claude Code on every event:
 
   [HOSTNAME] ▍NAME what this terminal is doing · ▰▰▰▰▱ LOCKED 42% · gates 3/5
-  context ▰▰▰▱▱▱▱▱▱▱ 34% · 5h 23% · $0.42 · Fable 5.1 // Work
+  context ▰▰▰▱▱▱▱▱▱▱ 34% · 5h 23% · $0.42 · Fable 5.1 // api-client
 
 Line 1 = WHAT this terminal is doing: the session name (from `/rename` or the
 auto title) or, failing that, the canary objective (the session's first prompt),
